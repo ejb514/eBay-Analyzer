@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card Deal Analyzer</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Card Deal Analyzer</h1>
+  <nav>
+    <button class="tab active" data-tab="search">Search</button>
+    <button class="tab" data-tab="watchlist">Watchlist</button>
+    <button class="tab" data-tab="alerts">Alerts <span id="badge" class="badge hidden">0</span></button>
+  </nav>
+</header>
+<div id="mode-banner" class="banner hidden"></div>
+
+<main>
+  <!-- SEARCH -->
+  <section id="tab-search" class="panel">
+    <form id="search-form" class="card form">
+      <label class="wide">Card title
+        <input name="title" placeholder="e.g. 2020 Panini Prizm Joe Burrow #307 PSA 10">
+      </label>
+      <label class="wide">Card photo (optional)
+        <input type="file" name="image" accept="image/*" id="image-input">
+      </label>
+      <img id="image-preview" class="preview hidden" alt="">
+      <label>Grading
+        <select name="grader" id="grader">
+          <option value="">Detect from title</option>
+          <option value="RAW">Raw (ungraded)</option>
+          <option>PSA</option><option>BGS</option><option>SGC</option><option>CGC</option>
+          <option>TAG</option><option>HGA</option><option>ISA</option><option>BCCG</option>
+        </select>
+      </label>
+      <label>Grade
+        <select name="grade" id="grade" disabled>
+          <option value="">-</option>
+        </select>
+      </label>
+      <label>Category
+        <select name="category">
+          <option value="any">Any</option>
+          <option value="sports">Sports cards</option>
+          <option value="tcg">Pokemon / TCG</option>
+        </select>
+      </label>
+      <div class="actions wide">
+        <button type="submit" class="primary" id="go">Analyze</button>
+        <span class="hint">Graded cards are only compared with sales of the same company and grade.</span>
+      </div>
+    </form>
+
+    <div id="status" class="status hidden"></div>
+    <div id="results" class="hidden">
+      <div class="card summary">
+        <div class="summary-head">
+          <div>
+            <div class="eyebrow" id="r-grade"></div>
+            <h2 id="r-title"></h2>
+            <div class="muted small" id="r-identified"></div>
+          </div>
+          <button id="watch-btn" class="secondary">Watch this card</button>
+        </div>
+        <div class="stats" id="r-stats"></div>
+        <div id="chart" class="chart"></div>
+        <ul id="r-warnings" class="warnings"></ul>
+      </div>
+      <h3 id="r-listings-head"></h3>
+      <div id="r-listings" class="listings"></div>
+      <details class="card">
+        <summary id="r-comps-head">Comparable sales</summary>
+        <div id="r-comps"></div>
+      </details>
+      <details class="card">
+        <summary>What was filtered out</summary>
+        <div id="r-excluded" class="small"></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- WATCHLIST -->
+  <section id="tab-watchlist" class="panel hidden">
+    <div class="card">
+      <h2>Saved searches</h2>
+      <p class="muted small">The app checks these every <span id="interval">15</span> minutes and adds an alert when a
+        new matching listing shows up on eBay. You can limit alerts to a maximum price or a minimum deal rating.</p>
+      <div class="row"><button id="check-now" class="secondary">Check now</button></div>
+      <div id="watches"></div>
+    </div>
+    <div class="card">
+      <h2>Import sold sales (CSV)</h2>
+      <p class="muted small">Adds older sales to the price history. Columns: title, price, shipping (optional),
+        date, url (optional).</p>
+      <form id="csv-form" class="row">
+        <input type="file" name="file" accept=".csv,text/csv" required>
+        <button class="secondary">Import</button>
+        <span id="csv-result" class="small"></span>
+      </form>
+    </div>
+  </section>
+
+  <!-- ALERTS -->
+  <section id="tab-alerts" class="panel hidden">
+    <div class="card">
+      <div class="row space"><h2>New listing alerts</h2><button id="mark-all" class="secondary">Mark all read</button></div>
+      <div id="alerts"></div>
+    </div>
+  </section>
+</main>
+<div id="toast" class="toast hidden"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
